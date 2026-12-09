@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_story_list/flutter_story_list.dart';
 
-void main() => runApp(MyApp());
+void main() => runApp(const ExampleApp());
 
 const _kImageUrls = [
   "https://images.unsplash.com/photo-1578496480157-697fc14d2e55?ixid=MnwxMjA3fDB8MHxzZWFyY2h8MXx8c2FtcGxlfGVufDB8fDB8fA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60",
@@ -16,44 +16,29 @@ const _kImageUrls = [
   "https://images.unsplash.com/photo-1578496781329-41da6c97ffc4?ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mjh8fHNhbXBsZXxlbnwwfHwwfHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60",
 ];
 
-class MyApp extends StatefulWidget {
-  @override
-  _MyAppState createState() => _MyAppState();
-}
+class ExampleApp extends StatelessWidget {
+  const ExampleApp({super.key});
 
-class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Example',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      title: 'Story List',
       home: Scaffold(
-        appBar: AppBar(
-          title: Text('Flutter Story List'),
-        ),
+        appBar: AppBar(title: const Text('Flutter Story List')),
         body: Column(
           children: [
             StoryList(
-              onPressedIcon: () {
-                //TODO something
-              },
-              image: Image.network(
-                _kImageUrls.first,
-                fit: BoxFit.cover,
-              ),
-              text: Text(
-                "Create Story",
+              onPressedIcon: () {},
+              image: Image.network(_kImageUrls.first, fit: BoxFit.cover),
+              text: const Text(
+                'Create Story',
                 maxLines: 1,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.black,
-                ),
+                style: TextStyle(fontSize: 12, color: Colors.black),
               ),
               itemCount: _kImageUrls.length,
               itemBuilder: (context, index) => Image.network(
                 _kImageUrls[index],
+                fit: BoxFit.cover,
               ),
             ),
           ],
